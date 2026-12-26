@@ -1,28 +1,27 @@
 # ScamShield AI
 
-Full-stack fraud-warning app built with React + Vite, Python FastAPI and Neon PostgreSQL.
+Full-stack fraud-warning app built with React + Vite, Vercel Node.js API functions and Neon PostgreSQL.
 
 ## Features
 - Hindi and English indicators for banking/UPI/KYC, phishing links, jobs, loans, investments, delivery, government-benefit claims, tech support, prizes and impersonation.
-- Backend API performs analysis and stores scan metadata.
-- Aggregate scan counters from PostgreSQL.
+- Server-side scan endpoint returns a risk indicator, categories, signals and safety recommendations.
+- PostgreSQL stores scan metadata and aggregate counters.
 - Privacy-first: original message text is processed but never stored in the database.
 - Text uploads: TXT, EML, HTML, CSV and JSON (up to 1 MB).
 - URLs are parsed as text and never opened or fetched.
 
 ## Architecture
 - Frontend: React + Vite
-- API: FastAPI on Vercel Functions
+- Backend: Node.js serverless API functions on Vercel
 - Database: Neon PostgreSQL
 - Endpoints: GET /api/health, POST /api/scan, GET /api/stats
 
 ## Local setup
-1. Install Node.js and Python 3.11+.
+1. Install Node.js.
 2. Run npm install.
-3. Run pip install -r requirements.txt.
-4. Set DATABASE_URL to a Neon PostgreSQL connection string.
-5. Create the scan_events table (schema below).
-6. Run npm run dev for the frontend. Run FastAPI with a local ASGI server for API development.
+3. Set DATABASE_URL to a Neon PostgreSQL connection string.
+4. Create the scan_events table (schema below).
+5. Run npm run dev for the frontend. Use Vercel CLI (vercel dev) to test API functions locally.
 
 ## Database schema
 ```sql
