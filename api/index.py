@@ -23,7 +23,7 @@ RULES=[
 ("Unsolicited tech-support contact",15,["virus detected call","computer infected call","toll free support","tech support number","customer care number","helpline number","support number"]),
 ("Urgent/secretive money request",25,["send money urgently","emergency transfer","keep this confidential","do not tell anyone","gift card payment","buy gift cards","share this code","मुझे तुरंत पैसे भेजो","किसी को मत बताना"]),
 ("Message-forwarding pressure",10,["forward this","share with","send to 10","10 लोगों","दस लोगों","सबको भेजें","आगे भेजें"])]
-URL_RE=re.compile(r"https?://[^\\s<>\\\"']+",re.I)
+URL_RE=re.compile(r"""https?://[^\s<>"']+""",re.I)
 SHORT={"bit.ly","tinyurl.com","t.co","cutt.ly","rb.gy","shorturl.at"}
 WORDS=("offer","claim","reward","gift","recharge","bonus","prize","verify","kyc","refund","login","secure","support")
 class ScanRequest(BaseModel):
