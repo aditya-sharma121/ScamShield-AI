@@ -1,24 +1,45 @@
 # ScamShield AI
 
-A lightweight, API-key-free, browser-based fraud-warning prototype. The deployed Vercel site is built as a static page and runs its checks locally in the browser.
+Full-stack fraud-warning app built with React + Vite, Python FastAPI and Neon PostgreSQL.
 
 ## Features
+- Hindi and English indicators for banking/UPI/KYC, phishing links, jobs, loans, investments, delivery, government-benefit claims, tech support, prizes and impersonation.
+- Backend API performs analysis and stores scan metadata.
+- Aggregate scan counters from PostgreSQL.
+- Privacy-first: original message text is processed but never stored in the database.
+- Text uploads: TXT, EML, HTML, CSV and JSON (up to 1 MB).
+- URLs are parsed as text and never opened or fetched.
 
-- Scan pasted WhatsApp/SMS messages, emails, URLs, and copied document text.
-- Hindi and English warning patterns.
-- Fraud indicators for banking/UPI/KYC, phishing and suspicious links, jobs, loans, investment promises, delivery/customs messages, government-benefit claims, tech-support/remote-access requests, prizes, and impersonation.
-- Upload supported text-based files: `.txt`, `.eml`, `.html`, `.csv`, and `.json`.
-- Risk-indicator score, detected signals, and practical safety guidance.
-- No API key required. Links are not opened or fetched.
+## Architecture
+- Frontend: React + Vite
+- API: FastAPI on Vercel Functions
+- Database: Neon PostgreSQL
+- Endpoints: GET /api/health, POST /api/scan, GET /api/stats
 
-## Run locally
+## Local setup
+1. Install Node.js and Python 3.11+.
+2. Run npm install.
+3. Run pip install -r requirements.txt.
+4. Set DATABASE_URL to a Neon PostgreSQL connection string.
+5. Create the scan_events table (schema below).
+6. Run npm run dev for the frontend. Run FastAPI with a local ASGI server for API development.
 
-No build step or package installation is required. Clone/download the repository and open `index.html` in a modern browser. You can also serve the folder using any static web server.
+## Database schema
+```sql
+CREATE TABLE IF NOT EXISTS scan_events (
+ id BIGSERIAL PRIMARY KEY,
+ risk_score SMALLINT NOT NULL CHECK (risk_score BETWEEN 0 AND 100),
+ risk_level TEXT NOT NULL CHECK (risk_level IN ('low','medium','high')),
+ categories TEXT[] NOT NULL DEFAULT '{}',
+ signal_count INTEGER NOT NULL DEFAULT 0,
+ url_count INTEGER NOT NULL DEFAULT 0,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_scan_events_created_at ON scan_events (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_scan_events_risk_level ON scan_events (risk_level);
+```
 
 ## Limitations
+Heuristic warning system only; not an antivirus or official fraud database. It can miss new scams and flag legitimate messages. No automatic WhatsApp/SMS monitoring, call blocking, sender verification or PDF/DOCX/image OCR. Never share OTPs, UPI PINs or passwords.
 
-This is a rule-based warning prototype, not an antivirus, official fraud database, bank verification service, or guarantee. It can miss new or disguised scams and may flag legitimate messages. It does not automatically monitor WhatsApp/SMS, block calls or messages, inspect PDF/DOCX/image attachments, verify sender identity, or fetch websites. For unsupported documents, extract their text and paste it into the scanner.
-
-## Live deployment
-
-https://scamshield-ai-aditya-sharma121.vercel.app
+Live site: https://scamshield-ai-aditya-sharma121.vercel.app
