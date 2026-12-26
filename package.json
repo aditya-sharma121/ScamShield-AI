@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "@neondatabase/serverless": "^1.0.2"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
